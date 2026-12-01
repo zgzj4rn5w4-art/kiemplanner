@@ -249,6 +249,7 @@ const ZADEN = [
     groeiDagen: 2,
     spoelingen: 2,
     notitie: "Kook gekiemde kikkererwten altijd kort mee voor hummus of curry; rauw eten wordt afgeraden.",
+    oogstLabel: "Controleer de kiemen: oogsten wanneer de meeste kikkererwten korte uitlopers hebben (meestal na 2 tot 3 dagen). Nog niet zover? Spoel vandaag gewoon en oogst morgen. 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
   },
   {
     id: "broccoli",
@@ -422,7 +423,7 @@ function bouwPlan(zaad, start) {
       {
         id: "oogst",
         tijd: "wanneer je wilt",
-        label: "Oogsten! 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
+        label: zaad.oogstLabel || "Oogsten! 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
       },
     ],
   });
