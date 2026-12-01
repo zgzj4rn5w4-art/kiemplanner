@@ -210,11 +210,11 @@
   <section class="tips">
     <h2>💡 Tips voor het kiemen</h2>
     <ul>
-      <li>Gebruik een schone pot met deksel of kiembak; dek af met een doek of deksel met gaatjes.</li>
-      <li>Zet de pot op kamertemperatuur, uit direct zonlicht, met goede luchtcirculatie.</li>
-      <li>Laat de pot na het spoelen schuin uitlekken zodat er geen water blijft staan.</li>
+      <li>Gebruik een goede kiempot zoals de Germline, GEO of Eschenfelder.</li>
+      <li>Zet de pot op de vensterbank met aangename kamertemperatuur, uit direct zonlicht, met goede luchtcirculatie.</li>
+      <li>Schud en draai de pot rond na het spoelen en laat het goed uitlekken zodat er geen water blijft staan.</li>
       <li>Witte "pluisjes" bij radijs- of broccoli-kiemgroenten zijn meestal wortelharen, geen schimmel: spoel ze weg en ze verdwijnen. Echte schimmel ruikt muf en is slijmerig – gooi de kiemen dan weg.</li>
-      <li>Gearriveerde kiemen blijven 3 tot 5 dagen goed in een afgedekte bak in de koelkast.</li>
+      <li>Kiemen die klaar zijn om te oogsten blijven 3 tot 5 dagen goed in een afgedekte bak in de koelkast.</li>
       <li>Kook bonenkiemgroenten zoals linzen en kikkererwten voor soep of warme gerechten altijd even mee.</li>
     </ul>
   </section>
@@ -249,6 +249,7 @@ const ZADEN = [
     groeiDagen: 2,
     spoelingen: 2,
     notitie: "Kook gekiemde kikkererwten altijd kort mee voor hummus of curry; rauw eten wordt afgeraden.",
+    oogstLabel: "Controleer de kiemen: oogsten wanneer de meeste kikkererwten korte uitlopers hebben (meestal na 2 tot 3 dagen). Nog niet zover? Spoel vandaag gewoon en oogst morgen. 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
   },
   {
     id: "broccoli",
@@ -381,6 +382,9 @@ function bouwPlan(zaad, start) {
   dagen.push({
     datum: new Date(start),
     oogst: false,
+    notitie: zaad.id === "kikkererwten"
+      ? "Let op! Het is beter om de kikkererwten na 4 uur opnieuw te spoelen."
+      : null,
     taken: [
       {
         id: "week-in",
@@ -419,7 +423,7 @@ function bouwPlan(zaad, start) {
       {
         id: "oogst",
         tijd: "wanneer je wilt",
-        label: "Oogsten! 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
+        label: zaad.oogstLabel || "Oogsten! 🎉 Laatste spoeling, goed laten uitlekken en gebruiken of afgedekt in de koelkast bewaren",
       },
     ],
   });
@@ -500,10 +504,11 @@ function render() {
       kaart.appendChild(rij);
     });
 
-    if (dag.oogst && zaad.notitie) {
+    const notitieTekst = dag.notitie || (dag.oogst ? zaad.notitie : null);
+    if (notitieTekst) {
       const notitie = document.createElement("div");
       notitie.className = "notitie";
-      notitie.textContent = zaad.notitie;
+      notitie.textContent = notitieTekst;
       kaart.appendChild(notitie);
     }
 
